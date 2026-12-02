@@ -656,12 +656,14 @@ Useful when dependencies are already present or managed externally
 # Install the Laravel CLI plugin
 mise plugin install laravel https://github.com/verzly/mise-laravel#latest
 
-# Install and select the latest stable Laravel CLI globally
-mise use -g laravel@latest
+# Install globally and keep the CLI on the latest release
+mise use -g --tool-option auto_update=true laravel@latest
 
 # Verify
 laravel --version
 ```
+
+`auto_update` is opt-in and only honored in the global mise config. It keeps the CLI on the `latest` release; use `auto_update=12h` to check less often.
 
 Create a Laravel PHP application with the PHP runtime managed by `mise-php`. Install PHP first if needed (see [Get started](#get-started)):
 

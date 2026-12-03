@@ -102,8 +102,8 @@ jobs:
             exit "${status}"
           fi
 
-      - name: Update channel tags
+      - name: Update stable branch
         env:
           GH_TOKEN: ${{ env.RELEASE_TOKEN }}
         shell: bash
-        run: bash .github/scripts/update-channel-tags.sh
+        run: bash .github/scripts/update-stable-branch.sh

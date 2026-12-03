@@ -101,8 +101,8 @@ To install PHP versions on any operating system using the `verzly/mise-php` plug
 
 ```sh
 # Install the plugin
-# NOTE: If you are not contributing and want to use stable releases, always use the `#latest` suffix to avoid tracking the development branch.
-mise plugin install php https://github.com/verzly/mise-php#latest
+# NOTE: If you are not contributing and want to use stable releases, always use the `#stable` suffix to avoid tracking the development branch.
+mise plugin install php https://github.com/verzly/mise-php#stable
 
 # Install/Select version globally
 mise use -g php@8
@@ -155,12 +155,12 @@ Once the plugin is installed, you can [start managing PHP versions](#usage).
 These are stable versions, but plugin updates may occur, which you can later install with a single command.
 
 ```sh
-# Upgrade plugin (follows the originally installed target, e.g. `#latest`)
-# NOTE: If the plugin was installed with `#latest`, this will continue to track and update to the latest stable release automatically.
+# Upgrade plugin (follows the originally installed target, e.g. `#stable`)
+# NOTE: If the plugin was installed with `#stable`, this will continue to track and update to the latest stable release automatically.
 mise plugin upgrade php
 
 # Upgrade plugin to latest version instantly (recommended, avoids dev branch)
-mise plugin upgrade php#latest
+mise plugin upgrade php#stable
 
 # Upgrade plugin to a specific release tag
 mise plugin upgrade php#v0.6.0
@@ -654,7 +654,7 @@ Useful when dependencies are already present or managed externally
 
 ```sh
 # Install the Laravel CLI plugin
-mise plugin install laravel https://github.com/verzly/mise-laravel#latest
+mise plugin install laravel https://github.com/verzly/mise-laravel#stable
 
 # Install globally and keep the CLI on the latest release
 mise use -g --tool-option auto_update=true laravel@latest

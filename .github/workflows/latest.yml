@@ -1,4 +1,4 @@
-name: Update channel tags
+name: Update stable branch
 
 on:
   release:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-channel-tags:
+  update-stable-branch:
     runs-on: ubuntu-latest
     env:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -21,8 +21,8 @@ jobs:
           fetch-depth: 0
           token: ${{ env.RELEASE_TOKEN }}
 
-      - name: Update channel tags
+      - name: Update stable branch
         env:
           GH_TOKEN: ${{ env.RELEASE_TOKEN }}
         shell: bash
-        run: bash .github/scripts/update-channel-tags.sh
+        run: bash .github/scripts/update-stable-branch.sh

@@ -198,7 +198,9 @@ jobs:
             fi
           fi
 
-      - name: Update channel tags
+      - name: Update stable branch
         env:
           GH_TOKEN: ${{ env.RELEASE_TOKEN }}
-        run: bash .github/scripts/update-channel-tags.sh
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_PRERELEASE: ${{ env.PRERELEASE }}
+        run: bash .github/scripts/update-stable-branch.sh
